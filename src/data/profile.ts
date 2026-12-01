@@ -17,7 +17,7 @@ export type Profile = {
 export const profile: Profile = {
   name: "조은일",
   bio: "풀스택 개발자 | 요즘에는 AI 개발에 관심이 많아요",
-  image: "/car.jpg",
+  image: "/cat.jpg",
   links: [
     { id: "github", title: "깃허브", url: "https://github.com/nilili000" },
     { id: "blog", title: "블로그", url: "https://blog.naver.com/wh21c" },
