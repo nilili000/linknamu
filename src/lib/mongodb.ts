@@ -16,7 +16,12 @@ export function getMongoClient(): Promise<MongoClient> | null {
 
   // 개발 모드에서 HMR로 연결이 계속 생성되지 않도록 전역에 캐시
   if (!global._mongoClientPromise) {
-    global._mongoClientPromise = new MongoClient(uri).connect();
+    const promise = new MongoClient(uri).connect();
+    // 연결에 실패하면 캐시를 비워, 다음 요청 때 다시 연결을 시도하게 한다
+    promise.catch(() => {
+      if (global._mongoClientPromise === promise) global._mongoClientPromise = undefined;
+    });
+    global._mongoClientPromise = promise;
   }
   return global._mongoClientPromise;
 }
