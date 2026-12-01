@@ -2,7 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 
+/* 차가운 아이스 블루 → 연한 라벤더 블루 그라데이션 배경 */
+:root {
+  --bg-from: #f6f9ff;
+  --bg-to: #dde7fa;
+  --glow-a: rgba(170, 200, 255, 0.45);
+  --glow-b: rgba(215, 205, 255, 0.55);
+}
+
+.dark {
+  --bg-from: #13161d;
+  --bg-to: #1a2232;
+  --glow-a: rgba(100, 150, 255, 0.1);
+  --glow-b: rgba(160, 140, 255, 0.07);
+}
+
+/* 배경은 html에 두어 화면 전체(캔버스)를 덮고, 아래 빛 번짐 레이어가 그 위에 보이게 한다 */
+html {
+  min-height: 100%;
+  background-color: var(--bg-from);
+  background-image: linear-gradient(165deg, var(--bg-from) 0%, var(--bg-to) 100%);
+}
+
 body {
-  @apply bg-gray-50 text-gray-900 transition-colors dark:bg-gray-900 dark:text-gray-100;
-  font-family: var(--font-geist-sans), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  @apply min-h-screen text-slate-800 antialiased dark:text-slate-100;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+}
+
+/* 글래스 카드가 비쳐 보이도록 배경에 은은한 빛 번짐 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40rem 28rem at 85% 8%, var(--glow-a), transparent 70%),
+    radial-gradient(36rem 26rem at 10% 90%, var(--glow-b), transparent 70%);
 }
