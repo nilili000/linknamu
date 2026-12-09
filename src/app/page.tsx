@@ -8,9 +8,9 @@ const profile = {
 };
 
 const links = [
-  { title: "GitHub", url: "https://github.com" },
-  { title: "LinkedIn", url: "https://www.linkedin.com" },
-  { title: "Blog", url: "https://example.com" },
+  { title: "깃허브", url: "https://github.com/nilili000" },
+  { title: "블로그", url: "https://blog.naver.com/wh21c" },
+  { title: "이메일", url: "mailto:wildtess21c@gmail.com" },
 ];
 
 export default function Home() {
