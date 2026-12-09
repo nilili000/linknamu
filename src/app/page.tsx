@@ -9,19 +9,19 @@ const profile = {
 };
 
 const links = [
-  { title: "깃허브", url: "https://github.com/nilili000" },
-  { title: "블로그", url: "https://blog.naver.com/wh21c" },
-  { title: "이메일", url: "mailto:wildtess21c@gmail.com" },
-];
+  { title: "깃허브", url: "https://github.com/nilili000", icon: "github" },
+  { title: "블로그", url: "https://blog.naver.com/wh21c", icon: "blog" },
+  { title: "이메일", url: "mailto:wildtess21c@gmail.com", icon: "mail" },
+] as const;
 
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col px-6 py-12">
+    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col px-6 pb-16 pt-6">
       <div className="flex justify-end">
         <ThemeToggle />
       </div>
       <ProfileHeader {...profile} />
-      <ul className="mt-8 flex flex-col gap-6">
+      <ul className="mt-10 flex flex-col gap-3">
         {links.map((link) => (
           <li key={link.title}>
             <LinkCard {...link} />
