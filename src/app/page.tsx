@@ -4,7 +4,7 @@ import ProfileHeader from "@/components/ProfileHeader";
 const profile = {
   name: "조은일",
   bio: "개발자. 언제나 개발이지요",
-  imageSrc: "https://placehold.co/160x160/orange/white",
+  imageSrc: "/1.jpg",
 };
 
 const links = [
