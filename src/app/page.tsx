@@ -16,12 +16,12 @@ const links = [
 
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col px-6 pb-16 pt-6">
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-7 pb-20 pt-6 sm:px-6">
       <div className="flex justify-end">
         <ThemeToggle />
       </div>
       <ProfileHeader {...profile} />
-      <ul className="mt-10 flex flex-col gap-3">
+      <ul className="mt-12 flex flex-col gap-5">
         {links.map((link) => (
           <li key={link.title}>
             <LinkCard {...link} />

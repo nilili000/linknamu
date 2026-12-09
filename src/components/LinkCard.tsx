@@ -31,7 +31,7 @@ export default function LinkCard({ title, url, icon }: LinkCardProps) {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex w-full items-center gap-4 rounded-2xl border border-neutral-200 bg-white px-5 py-4 font-medium transition duration-200 hover:-translate-y-0.5 hover:border-neutral-300 hover:shadow-lg hover:shadow-black/5 motion-reduce:transform-none motion-reduce:transition-none dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-700"
+      className="group flex w-full items-center gap-4 rounded-3xl border border-white/70 bg-white/45 px-6 py-5 font-medium shadow-[0_8px_24px_-12px_rgba(154,72,40,0.25)] backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:bg-white/65 motion-reduce:transform-none motion-reduce:transition-none dark:border-white/10 dark:bg-white/[0.06] dark:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.6)] dark:hover:bg-white/10"
     >
       <svg
         aria-hidden="true"
@@ -41,14 +41,14 @@ export default function LinkCard({ title, url, icon }: LinkCardProps) {
         strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="h-5 w-5 shrink-0 text-neutral-500 dark:text-neutral-400"
+        className="h-5 w-5 shrink-0 text-stone-500 dark:text-stone-400"
       >
         {icons[icon]}
       </svg>
       <span className="flex-1 text-center">{title}</span>
       <span
         aria-hidden="true"
-        className="w-5 shrink-0 text-right text-neutral-400 transition group-hover:translate-x-0.5"
+        className="w-5 shrink-0 text-right text-stone-400"
       >
         →
       </span>

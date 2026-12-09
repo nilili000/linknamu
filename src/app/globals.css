@@ -3,22 +3,41 @@
 @tailwind utilities;
 
 :root {
-  --background: #fafafa;
-  --foreground: #171717;
+  --background: #fff6ee;
+  --foreground: #2b211d;
+  --gradient:
+    radial-gradient(60% 40% at 15% 20%, rgb(255 183 140 / 0.45), transparent 70%),
+    radial-gradient(55% 40% at 90% 55%, rgb(255 160 170 / 0.35), transparent 70%),
+    radial-gradient(60% 40% at 25% 90%, rgb(255 214 140 / 0.4), transparent 70%),
+    linear-gradient(165deg, #fff8f0 0%, #ffeade 50%, #fde4e1 100%);
 }
 
 :root[data-theme="dark"] {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+  --background: #1a1210;
+  --foreground: #f6ece6;
+  --gradient:
+    radial-gradient(60% 40% at 15% 20%, rgb(190 98 60 / 0.32), transparent 70%),
+    radial-gradient(55% 40% at 90% 55%, rgb(160 66 90 / 0.28), transparent 70%),
+    radial-gradient(60% 40% at 25% 90%, rgb(170 120 50 / 0.2), transparent 70%),
+    linear-gradient(165deg, #1f1613 0%, #1b1112 55%, #161015 100%);
   color-scheme: dark;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont,
-    "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+  font-family: "Pretendard Variable", Pretendard, -apple-system,
+    BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   word-break: keep-all;
+}
+
+/* 스크롤해도 고정되는 배경 (모바일 브라우저에서도 동작) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--gradient);
 }
 
 @layer utilities {

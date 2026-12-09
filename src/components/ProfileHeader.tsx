@@ -19,10 +19,10 @@ export default function ProfileHeader({
         width={112}
         height={112}
         loading="eager"
-        className="h-28 w-28 rounded-full object-cover shadow-sm ring-1 ring-black/5 dark:ring-white/10"
+        className="h-28 w-28 rounded-full object-cover shadow-[0_16px_32px_-12px_rgba(154,72,40,0.45),0_4px_10px_rgba(154,72,40,0.15)] ring-4 ring-white/80 dark:shadow-[0_16px_32px_-12px_rgba(0,0,0,0.8)] dark:ring-white/15"
       />
-      <h1 className="mt-5 text-2xl font-bold tracking-tight">{name}</h1>
-      <p className="mt-2 text-[15px] text-neutral-500 dark:text-neutral-400">
+      <h1 className="mt-6 text-2xl font-bold tracking-tight">{name}</h1>
+      <p className="mt-2 text-[15px] text-stone-600 dark:text-stone-300">
         {bio}
       </p>
     </header>
