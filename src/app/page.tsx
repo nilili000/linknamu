@@ -1,11 +1,10 @@
 import LinkCard from "@/components/LinkCard";
 import ProfileHeader from "@/components/ProfileHeader";
 
-// 보여 주기용 더미 값입니다. 실제 내용으로 바꿔 주세요.
 const profile = {
-  name: "김클로",
-  bio: "세계 최강 바이브코더",
-  imageSrc: "/profile.svg",
+  name: "조은일",
+  bio: "개발자. 언제나 개발이지요",
+  imageSrc: "https://placehold.co/160x160/orange/white",
 };
 
 const links = [

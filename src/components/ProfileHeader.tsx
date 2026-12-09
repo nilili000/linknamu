@@ -19,6 +19,7 @@ export default function ProfileHeader({
         width={160}
         height={160}
         loading="eager"
+        unoptimized
         className="h-40 w-40 rounded-full object-cover"
       />
       <h1 className="mt-4 text-xl font-bold">{name}</h1>
