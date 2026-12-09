@@ -1,5 +1,6 @@
 import LinkCard from "@/components/LinkCard";
 import ProfileHeader from "@/components/ProfileHeader";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const profile = {
   name: "조은일",
@@ -16,6 +17,9 @@ const links = [
 export default function Home() {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-md flex-col px-6 py-12">
+      <div className="flex justify-end">
+        <ThemeToggle />
+      </div>
       <ProfileHeader {...profile} />
       <ul className="mt-8 flex flex-col gap-6">
         {links.map((link) => (
