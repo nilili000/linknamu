@@ -1,6 +1,16 @@
 import { links, type ClickCounts, type LinkId } from "@/lib/links";
 import { getClicksCollection } from "@/lib/mongodb";
 
+// 배포 환경의 설정 문제를 찾기 위한 원인 구분입니다. 접속 정보는 담지 않습니다.
+function failureReason(error: unknown) {
+  if (!process.env.MONGODB_URI) return "ENV_MISSING";
+  const name = error instanceof Error ? error.name : "";
+  if (name === "MongoParseError") return "BAD_URI";
+  if (name === "MongoServerSelectionError") return "CONNECT_FAILED";
+  if ((error as { code?: unknown })?.code === 8000) return "AUTH_FAILED";
+  return "UNKNOWN";
+}
+
 function isLinkId(value: unknown): value is LinkId {
   return links.some((link) => link.id === value);
 }
@@ -17,7 +27,7 @@ export async function GET() {
     return Response.json(counts);
   } catch (error) {
     console.error(error);
-    return Response.json({ error: "클릭 수를 읽지 못했습니다." }, { status: 500 });
+    return Response.json({ error: "클릭 수를 읽지 못했습니다.", reason: failureReason(error) }, { status: 500 });
   }
 }
 
@@ -39,6 +49,6 @@ export async function POST(request: Request) {
     return Response.json({ count: doc?.count ?? 0 });
   } catch (error) {
     console.error(error);
-    return Response.json({ error: "클릭 수를 저장하지 못했습니다." }, { status: 500 });
+    return Response.json({ error: "클릭 수를 저장하지 못했습니다.", reason: failureReason(error) }, { status: 500 });
   }
 }
