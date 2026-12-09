@@ -5,8 +5,18 @@ const globalForMongo = globalThis as unknown as {
   mongoClient?: Promise<MongoClient>;
 };
 
+// 값을 붙여넣을 때 섞이기 쉬운 "MONGODB_URI=", 따옴표, 공백, < > 를 걸러냅니다.
+function cleanUri(value = "") {
+  return value
+    .trim()
+    .replace(/^MONGODB_URI\s*=\s*/, "")
+    .replace(/^["']|["']$/g, "")
+    .replace(/[<>]/g, "")
+    .trim();
+}
+
 export async function getClicksCollection() {
-  const uri = process.env.MONGODB_URI;
+  const uri = cleanUri(process.env.MONGODB_URI);
   if (!uri) throw new Error("MONGODB_URI 환경 변수가 없습니다.");
 
   globalForMongo.mongoClient ??= new MongoClient(uri, {
